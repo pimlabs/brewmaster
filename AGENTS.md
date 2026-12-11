@@ -92,6 +92,8 @@ These are non-negotiable. Apply to every file, all milestones.
 10. Never auto-remove or auto-modify packages without explicit user confirmation or `--force`
 11. Never add Co-authored-by or any AI tool attribution to commits
 12. Empty array checks use `(( ${#arr[@]} == 0 ))` — not `"${arr[@]:-}"` workarounds
+13. A function that sets an `EXIT` trap must be idempotent (return early if its state already exists). Called inside `$(...)`, the trap fires when that subshell exits and deletes shared caches before the caller reads them (see `depgraph_build`, `_cleanup_build`)
+14. `bin/brewmaster` runs under `set -o pipefail`: a `grep` that matches nothing returns 1 and fails the pipeline. Add `|| true` where no match is a valid result, e.g. `grep -c . || true`
 
 ---
 
